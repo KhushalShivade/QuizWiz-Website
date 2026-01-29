@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Quiz App - Playing</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="title">Expert Quiz</div>
+            <div class="timer">
+                <div class="time-text">Time Left</div>
+                <div class="timer-sec" id="timerDisplay" data-testid="timerDisplay">10</div>
+            </div>
+            <div class="time_line" id="timeLine"></div>
+        </header>
+
+        <section>
+            <div class="que_text" id="questionText" data-testid="questionText">
+                <!-- Question Inserted Here -->
+            </div>
+            <div class="option_list" id="optionList" data-testid="optionList">
+                <!-- Options Inserted Here -->
+            </div>
+        </section>
+
+        <footer>
+            <div class="total_que">
+                <span id="questionCounter" data-testid="questionCounter"></span>
+            </div>
+            <button class="btn" id="nextBtn" data-testid="nextBtn">Next Question</button>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/questions.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+</html>

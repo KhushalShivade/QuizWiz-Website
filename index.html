@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Quiz App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Start Screen -->
+        <div class="start-screen" id="startScreen">
+            <h1>Expert Quiz</h1>
+            <p>Test your knowledge with our dynamic quiz!</p>
+
+            <div class="input-group">
+                <label for="category">Select Category:</label>
+                <select id="category" name="category" data-testid="categorySelect">
+                    <option value="any">Any Category</option>
+                    <option value="Math">Math</option>
+                    <option value="Science">Science</option>
+                    <option value="General Knowledge">General Knowledge</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="difficulty">Select Difficulty:</label>
+                <select id="difficulty" name="difficulty" data-testid="difficultySelect">
+                    <option value="any">Any Difficulty</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+            </div>
+
+            <button class="btn" id="startQuizBtn" data-testid="startQuizBtn">Start Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        // Simple script to handle navigation to quiz.html with params
+        document.getElementById('startQuizBtn').onclick = function () {
+            const category = document.getElementById('category').value;
+            const difficulty = document.getElementById('difficulty').value;
+            // Redirect to quiz page with query params
+            window.location.href = `quiz.html?category=${encodeURIComponent(category)}&difficulty=${encodeURIComponent(difficulty)}`;
+        };
+    </script>
+
+</body>
+
+</html>

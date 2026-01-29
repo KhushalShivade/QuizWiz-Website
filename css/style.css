@@ -1,0 +1,312 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #6C63FF; /* Modern Purple */
+    --secondary-color: #4CAF50; /* Fresh Green */
+    --accent-color: #FF6584; /* Soft Pink/Red */
+    --dark-bg: #1f242d;
+    --light-bg: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --text-color-light: #fff;
+    --text-color-dark: #333;
+    --font-family: 'Poppins', sans-serif;
+    --transition: all 0.3s ease;
+    --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-family);
+}
+
+body {
+    background: linear-gradient(135deg, #6C63FF, #FF6584);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color-dark);
+}
+
+/* Glassmorphism Container */
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: var(--light-bg);
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    overflow: hidden;
+    padding: 30px;
+    transform: scale(0.95);
+    opacity: 0;
+    animation: fadeInScale 0.5s forwards;
+}
+
+@keyframes fadeInScale {
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Landing Page Styles */
+.start-screen {
+    text-align: center;
+}
+
+.start-screen h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.start-screen p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.input-group select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    background: #5753cf;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+}
+
+.btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Quiz Page Styles (Hidden initially) */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+header .title {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+header .timer {
+    display: flex;
+    align-items: center;
+    background: #cce5ff;
+    padding: 8px 12px;
+    border-radius: 5px;
+    color: #004085;
+}
+
+header .timer .time-text {
+    font-weight: 500;
+    margin-right: 5px;
+}
+
+header .timer .timer-sec {
+    font-size: 1.2rem;
+    font-weight: 700;
+    background: #333;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* Progress Bar */
+.time_line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: var(--primary-color);
+    width: 0%;
+    transition: width 1s linear; /* Smooth linear for timer */
+}
+header { position: relative; } /* For absolute positioning of time_line if needed, though usually it's global or under header */
+
+/* Question Box */
+section .que_text {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+section .option_list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+section .option_list .option {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+section .option_list .option:hover {
+    background: #e9ecef;
+    border-color: #bbb;
+}
+
+section .option_list .option.correct {
+    background: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+section .option_list .option.incorrect {
+    background: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+section .option_list .option.disabled {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+/* Footer Section of Quiz */
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+footer .total_que {
+    font-weight: 500;
+}
+
+footer button {
+    display: none; /* Show only when option selected */
+}
+
+/* Result Box */
+.result_box {
+    text-align: center;
+    /* display: none; Managed via JS/Navigation */
+}
+
+.result_box .icon {
+    font-size: 5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.result_box .complete_text {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.result_box .score_text {
+    margin: 15px 0;
+    font-size: 1.2rem;
+}
+
+.result_box .buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.chart-container {
+    position: relative;
+    height: 250px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+/* Utility for Flex Center */
+.center-flex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Dark Mode (Optional Toggle Support) */
+body.dark-mode {
+    background: linear-gradient(135deg, #1f242d, #121212);
+}
+body.dark-mode .container {
+    background: #2a2f3b;
+    color: #fff;
+}
+body.dark-mode .input-group label {
+    color: #ccc;
+}
+body.dark-mode .input-group select {
+    background: #333;
+    color: #fff;
+    border-color: #444;
+}
+body.dark-mode .option_list .option {
+    background: #333;
+    border-color: #444;
+    color: #fff;
+}
+body.dark-mode .option_list .option:hover {
+    background: #444;
+}

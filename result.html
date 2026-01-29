@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Quiz App - Results</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="result_box">
+            <div class="icon">
+                <i class="fas fa-crown"></i>
+            </div>
+            <div class="complete_text">You've completed the Quiz!</div>
+            <div class="score_text">
+                <!-- Inserted by JS -->
+                <span id="resultScore" data-testid="resultScore"></span>
+            </div>
+            <div class="performance-text" id="performanceText"
+                style="margin-bottom: 20px; font-weight: bold; color: var(--primary-color);"></div>
+
+            <!-- Stats Container -->
+            <div class="stats-grid"
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; margin-bottom: 20px;">
+                <div class="stat-item">Total Questions: <span id="totalQ"></span></div>
+                <div class="stat-item">Correct: <span id="correctQ"></span></div>
+                <div class="stat-item">Incorrect: <span id="wrongQ"></span></div>
+                <div class="stat-item">Unanswered: <span id="unansweredQ"></span></div>
+            </div>
+
+            <!-- Charts -->
+            <div class="chart-container">
+                <canvas id="scoreChart" data-testid="scoreChart"></canvas>
+            </div>
+
+            <div class="buttons">
+                <button class="restart btn" id="restartBtn" data-testid="restartBtn">Replay Quiz</button>
+                <button class="quit btn" id="quitBtn" data-testid="quitBtn">Quit Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/result.js"></script>
+</body>
+
+</html>
